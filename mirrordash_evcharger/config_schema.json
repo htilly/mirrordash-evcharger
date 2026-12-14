@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EV Charger",
+  "description": "The car's charging on the mirror while it is plugged in: power, a curve, the session's energy",
+  "requires_mirrordash": "0.21",
+  "preferred_width": "24rem",
+  "type": "object",
+  "required": [
+    "url",
+    "token",
+    "plug_entity",
+    "power_entity"
+  ],
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "lan-url",
+      "default": "http://homeassistant.local:8123",
+      "title": "Home Assistant URL",
+      "description": "The address of your Home Assistant.",
+      "shared": true
+    },
+    "token": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "Access Token",
+      "description": "A long-lived access token from your Home Assistant profile (Security).",
+      "shared": true
+    },
+    "plug_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID, such as binary_sensor.charger_plug",
+      "title": "Plugged In",
+      "description": "On while the car is plugged in, such as binary_sensor.charger_plug. The curve starts when it turned on."
+    },
+    "power_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID, such as sensor.charger_power",
+      "title": "Power",
+      "description": "The charging power in kW, such as sensor.charger_power."
+    },
+    "energy_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID, such as sensor.charger_session_energy",
+      "title": "Session Energy",
+      "description": "kWh charged this session, such as sensor.charger_session_energy. Empty: not shown.",
+      "group": "More entities"
+    },
+    "status_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID, such as sensor.charger_status",
+      "title": "Status",
+      "description": "The charger's status (charging, awaiting_start, completed ...), such as sensor.charger_status. Empty: not shown.",
+      "group": "More entities"
+    },
+    "smart_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID, such as switch.charger_smart_charging",
+      "title": "Smart Charging",
+      "description": "A switch that is on while smart charging is, such as switch.charger_smart_charging. Empty: not shown.",
+      "group": "More entities"
+    },
+    "operator_entity": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[a-z_]+\\.[a-z0-9_]+$",
+      "pattern_message": "An entity ID",
+      "title": "Operator",
+      "description": "A sensor whose state names who runs the charging (an electricity company or app). Empty: not shown.",
+      "group": "More entities"
+    },
+    "max_kw": {
+      "type": "number",
+      "default": 11,
+      "minimum": 1,
+      "maximum": 50,
+      "title": "Charger's Maximum",
+      "description": "The gauge's full scale and the curve's top, in kW: 11 for a three-phase 16 A charger, 7.4 for one phase 32 A, 22 for 32 A three-phase."
+    },
+    "show": {
+      "type": "string",
+      "default": "plugged",
+      "enum": [
+        "plugged",
+        "always"
+      ],
+      "enum_titles": [
+        "Only while the car is plugged in",
+        "Always"
+      ],
+      "title": "Show"
+    },
+    "look": {
+      "type": "string",
+      "default": "grey",
+      "enum": [
+        "grey",
+        "colour"
+      ],
+      "enum_titles": [
+        "Mirror grey",
+        "Colour"
+      ],
+      "title": "Look",
+      "description": "White and greys like the rest of the mirror, or green (orange near the maximum) like the original."
+    },
+    "show_curve": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show the Curve",
+      "description": "The power since the car was plugged in (a day at most)."
+    },
+    "interval": {
+      "type": "integer",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 600,
+      "unit": "s",
+      "title": "Update Interval"
+    }
+  }
+}

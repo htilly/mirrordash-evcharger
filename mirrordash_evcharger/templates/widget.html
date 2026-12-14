@@ -1,0 +1,74 @@
+<!-- A half-circle gauge of the power now, the numbers under it, and the session's curve. Drawn as SVG, so it
+     scales with the card. Mirror grey: white on the greys. Colour: the original's green, orange near the top. -->
+<style>
+    .ev { --ev-fill: #4cd964; --ev-high: #ffb300; --ev-track: #333; --ev-area: rgba(76, 217, 100, 0.25);
+          display: flex; flex-direction: column; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+    .ev--grey { --ev-fill: var(--color-high-contrast); --ev-high: var(--color-high-contrast);
+                --ev-track: rgba(255, 255, 255, 0.14); --ev-area: rgba(255, 255, 255, 0.10); }
+    .ev__gauge { position: relative; width: 100%; max-width: 20rem; margin: 0 auto; }
+    .ev__gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ev__track, .ev__arc { fill: none; stroke-width: 14; stroke-linecap: round; }
+    .ev__track { stroke: var(--ev-track); }
+    .ev__arc { stroke: var(--ev-fill); }
+    .ev__arc--high { stroke: var(--ev-high); }
+    .ev__ends { display: flex; justify-content: space-between; padding: 0 0.25rem; margin-top: -0.25rem;
+                font-size: 0.8125rem; color: var(--color-dimmed-charcoal); }
+    .ev__value { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; line-height: 1; }
+    .ev__power { font-size: 3.25rem; font-weight: 600; color: var(--color-high-contrast); }
+    .ev__unit { font-size: 1.125rem; color: var(--color-standard-gray); margin-left: 0.2em; }
+    .ev--idle .ev__power { color: var(--color-standard-gray); }
+    .ev__lines { text-align: center; display: flex; flex-direction: column; gap: 0.2rem; }
+    .ev__status { font-size: 1.125rem; color: var(--color-high-contrast); }
+    .ev__more { font-size: 0.875rem; color: var(--color-standard-gray); }
+    .ev__smart--on { color: var(--color-high-contrast); }
+    .ev:not(.ev--grey) .ev__smart--on { color: var(--ev-fill); }
+    .ev__chart { display: grid; grid-template-columns: auto 1fr; column-gap: 0.4rem; }
+    .ev__axis { display: flex; flex-direction: column; justify-content: space-between; text-align: right;
+                font-size: 0.75rem; color: var(--color-dimmed-charcoal); line-height: 1; }
+    .ev__plot { position: relative; height: 5.5rem;
+                border-top: 1px solid var(--ev-track); border-bottom: 1px solid var(--ev-track); }
+    .ev__plot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ev-track); }
+    .ev__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ev__line { fill: none; stroke: var(--ev-fill); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .ev__area { fill: var(--ev-area); stroke: none; }
+    .ev__times { grid-column: 2; display: flex; justify-content: space-between; margin-top: 0.3rem;
+                 font-size: 0.75rem; color: var(--color-dimmed-charcoal); }
+</style>
+
+<div class="ev{% if grey %} ev--grey{% endif %}{% if not plugged %} ev--idle{% endif %}">
+    {% if show_header %}
+    <h2 class="module-header">{{ heading or translations.get("title", "Charging") }}</h2>
+    {% endif %}
+    {% if message %}
+    <div class="module-message"><i data-lucide="plug-zap"></i><span>{{ message }}</span></div>
+    {% else %}
+    <div class="ev__gauge">
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+            <path class="ev__track" d="M 20 100 A 80 80 0 0 1 180 100"/>
+            {% if arc %}<path class="ev__arc{% if high %} ev__arc--high{% endif %}" d="{{ arc }}"/>{% endif %}
+        </svg>
+        <div class="ev__value"><span class="ev__power">{{ power }}</span><span class="ev__unit">kW</span></div>
+        <div class="ev__ends"><span>0</span><span>{{ max_kw }}</span></div>
+    </div>
+    <div class="ev__lines">
+        {% if status or energy %}
+        <div class="ev__status">{{ status or "" }}{% if status and energy %} · {% endif %}{% if energy %}{{ energy }} kWh{% endif %}</div>
+        {% endif %}
+        {% if operator or smart %}
+        <div class="ev__more">{{ operator or "" }}{% if operator and smart %} · {% endif %}{% if smart %}<span class="ev__smart{% if smart_on %} ev__smart--on{% endif %}">{{ smart }}</span>{% endif %}</div>
+        {% endif %}
+    </div>
+    {% if curve %}
+    <div class="ev__chart">
+        <div class="ev__axis"><span>{{ max_kw }}</span><span>{{ half }}</span><span>0</span></div>
+        <div class="ev__plot">
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="ev__area" d="{{ area }}"/>
+                <path class="ev__line" d="{{ line }}"/>
+            </svg>
+        </div>
+        <div class="ev__times"><span>{{ since }}</span><span>{{ until }}</span></div>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>

@@ -1,0 +1,16 @@
+{
+  "title": "Laddning",
+  "status_charging": "Laddar",
+  "status_awaiting_start": "Väntar på start",
+  "status_ready_to_charge": "Redo att ladda",
+  "status_completed": "Laddning klar",
+  "status_disconnected": "Ej ansluten",
+  "status_error": "Fel",
+  "status_paused": "Pausad",
+  "smart_on": "Smart laddning på",
+  "smart_off": "Smart laddning av",
+  "missing_setup": "Lägg till Home Assistants adress och en åtkomsttoken i modulens inställningar.",
+  "missing_entities": "Välj laddboxens entiteter för inkoppling och effekt i modulens inställningar.",
+  "rejected": "Home Assistant godkände inte åtkomsttoken.",
+  "offline": "Når inte Home Assistant."
+}

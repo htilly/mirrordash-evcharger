@@ -1,0 +1,16 @@
+{
+  "title": "Charging",
+  "status_charging": "Charging",
+  "status_awaiting_start": "Waiting to start",
+  "status_ready_to_charge": "Ready to charge",
+  "status_completed": "Charging done",
+  "status_disconnected": "Not connected",
+  "status_error": "Error",
+  "status_paused": "Paused",
+  "smart_on": "Smart charging on",
+  "smart_off": "Smart charging off",
+  "missing_setup": "Add Home Assistant's address and an access token in the module's settings.",
+  "missing_entities": "Choose the charger's plug and power entities in the module's settings.",
+  "rejected": "Home Assistant didn't accept the access token.",
+  "offline": "Can't reach Home Assistant."
+}
